@@ -167,7 +167,12 @@ test.describe('E8 · contraste que axe no puede calcular', () => {
        Aquí se resuelve el fondo efectivo subiendo por los ancestros, como haría
        axe, y se tratan aparte los textos recortados sobre degradado
        (`-webkit-text-fill-color: transparent`), cuyo color visible son los
-       extremos del degradado y no la propiedad `color`. */
+       extremos del degradado y no la propiedad `color`.
+       Se mide en los dos temas: claro por defecto y oscuro por
+       prefers-color-scheme. */
+    const fallos = []
+    for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme })
     await page.goto('/')
 
     const medidas = await page.evaluate(() => {
@@ -199,10 +204,14 @@ test.describe('E8 · contraste que axe no puede calcular', () => {
         const tam = parseFloat(cs.fontSize)
         const grande = tam >= 24 || (tam >= 18.66 && Number(cs.fontWeight) >= 700)
 
-        // Texto recortado sobre degradado: se miden ambos extremos.
+        /* Texto recortado sobre degradado: se miden las paradas del degradado
+           que el navegador resolvió. Antes se leían --teal y --sage a mano, y
+           con el tema claro el degradado pasó a otras variables (--grad-a,
+           --grad-b): la prueba medía colores que ya no se pintaban. */
         const recortado = /transparent|rgba\(0, 0, 0, 0\)/.test(cs.webkitTextFillColor)
+        const paradas = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(aRGB)
         const colores = recortado
-          ? [hex(raiz.getPropertyValue('--teal')), hex(raiz.getPropertyValue('--sage'))]
+          ? (paradas.length ? paradas : [hex(raiz.getPropertyValue('--teal')), hex(raiz.getPropertyValue('--sage'))])
           : [aRGB(cs.color)]
 
         return { sel, colores, fondo, minimo: grande ? 3 : 4.5 }
@@ -223,12 +232,12 @@ test.describe('E8 · contraste que axe no puede calcular', () => {
 
     expect(medidas.length, 'no se encontró ningún nodo del hero').toBeGreaterThan(0)
 
-    const fallos = []
     for (const m of medidas) {
       for (const color of m.colores) {
         const r = ratio(color, m.fondo)
-        if (r < m.minimo) fallos.push(`${m.sel}: ${r.toFixed(2)} < ${m.minimo}`)
+        if (r < m.minimo) fallos.push(`[${colorScheme}] ${m.sel}: ${r.toFixed(2)} < ${m.minimo}`)
       }
+    }
     }
     expect(fallos).toEqual([])
   })
