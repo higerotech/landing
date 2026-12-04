@@ -146,6 +146,12 @@ escribieron, y reescribirlos convertiría el registro en una foto del presente.
   se invoca. Una prueba no debería tener efectos secundarios sobre el árbol de trabajo.
 
 ### Seguridad
+- **Actualizado el `package-lock.json` con `npm audit fix`** (sin cambios incompatibles). El gate
+  SCA estaba en rojo en todos los PR por avisos publicados después del último verde en `main`
+  (2026-10-04): **1 crítica y 8 altas**, todas en dependencias de desarrollo (`cross-spawn`,
+  `fast-uri`, `qs`, `undici`, `source-map-js`, `ws` 7 vía Lighthouse…). Quedan **4 moderadas**
+  (`minimatch`/`glob` que exige Stryker 9), por debajo del `--audit-level=high` del gate: su único
+  arreglo es bajar Stryker a 6.x, incompatible. Unitarias en verde y Stryker arranca (dry run).
 - **Forzada una versión parcheada de `qs`** (GHSA-q8mj-m7cp-5q26, DoS moderado). Dependabot lo
   avisó y `npm audit fix` **no pudo arreglarlo**: `typed-rest-client` —que llega por
   `@stryker-mutator/core`— declara `qs` con una **versión exacta**, `6.15.1`, así que npm no
