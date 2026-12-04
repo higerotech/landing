@@ -8,6 +8,18 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
 ## [Unreleased]
 
 ### Añadido
+- **Sección ERPi (`#erpi`)**: el producto propio entra en el landing con sus cuatro diferenciadores
+  (opera sin internet, IGTF determinista, agentes con frenos en tres capas, compliance venezolano),
+  sus tres perfiles de cliente y un CTA «Solicita un piloto» (`mailto:` con asunto). **Sin precios
+  públicos**: el brief lo deja como pregunta abierta.
+- **Sección Empresa (`#empresa`)**: absorbe la franja Tierra/Cielo y los valores, con la misión
+  resumida. El equipo fundador y la entidad Higerotech Inc. **no se publican** hasta estar
+  confirmados; queda un comentario en el HTML donde irán.
+- **`assets/isotipo_adaptable.svg`**: el isotipo cambia su trazo (Antracita o blanco) con el tema del
+  sistema. Sirve de favicon, de isotipo en la barra móvil y de adorno del hero.
+- **`assets/logo_antracita_trans.png`**: el logotipo horizontal recoloreado para fondos claros, a
+  partir de `logo_white_trans.png` (mismo trazado, «tech» sigue en Azul Cielo).
+- **E1.11**: en modo oscuro la barra sirve el logotipo blanco.
 - **Tres assets de marca se pueden incrustar desde otros orígenes**:
   `/assets/isotipo_charcoal.svg`, `/assets/og-card.png` y `/assets/logo_white_trans.png`. Salen
   con `Cross-Origin-Resource-Policy: cross-origin`; **el resto del sitio sigue en `same-origin`**.
@@ -50,6 +62,20 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
   que debe pasar.
 
 ### Cambiado
+- **Tema claro por defecto, oscuro automático.** Decidido el 2026-12-04: el sitio sigue el manual de
+  marca (regla 60/30/10) y pasa a oscuro solo con `prefers-color-scheme: dark`. Los colores se
+  reorganizan en tokens semánticos (`--bg`, `--heading`, `--teal-ink`…). **Para texto sobre claro se
+  usan variantes oscurecidas** de la paleta: el Azul Cielo `#8AD6CC` da 1,67:1 sobre blanco y no
+  llega ni al 3:1 de texto grande. Todos los pares están medidos en el bloque de tokens; axe queda
+  sin violaciones en claro y oscuro, ES y EN, escritorio y móvil.
+- **Terracota solo para la acción principal**: «Agenda un diagnóstico» (hero, barra, CTA final) y
+  «Solicita un piloto». El botón secundario del hero pasa a «Conoce ERPi».
+- **Arquitectura y cumplimiento en una sola sección.** `#cumplimiento` se conserva como ancla de un
+  bloque interno para no romper enlaces ya compartidos.
+- **Menú**: Servicios · ERPi · Metodología · Arquitectura · Empresa. E1.4 y E4.3 siguen la lista
+  nueva; E1.8/E1.9 esperan los nuevos archivos de logo.
+- El CTA final y el pie quedan en Antracita en ambos temas: es el bloque estructural que cierra la
+  página.
 - **El sitio deja de ser «solo assets» en el borde** (enmienda a ADR-0006, que ya contemplaba
   este caso). Hay ahora un `worker/index.mjs` de quince líneas, y hace falta porque
   **`cloudflare/_headers` no puede expresar la excepción** — medido con `wrangler dev`, no

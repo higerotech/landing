@@ -43,7 +43,7 @@ test.describe('E4 · degradación sin JavaScript', () => {
   test('E4.3 · las secciones y su texto siguen ahí', async ({ page }) => {
     await page.goto('/')
 
-    for (const id of ['servicios', 'metodologia', 'arquitectura', 'cumplimiento', 'contacto']) {
+    for (const id of ['servicios', 'erpi', 'metodologia', 'arquitectura', 'cumplimiento', 'empresa', 'contacto']) {
       await expect(page.locator(`#${id}`)).toBeVisible()
     }
     // El contenido por defecto del marcado es el español, sin que corra setLang.
