@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Higerotech — Consultoría Tecnológica AI-First</title>
   <meta name="description" content="Consultoría tecnológica AI-First para el B2B venezolano. Sistemas resilientes Edge-First, pasarelas de pago multimoneda y arquitecturas distribuidas que no se detienen jamás." />
-  <meta name="theme-color" content="#15181B" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15181B" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://higerotech.com/" />
   <link rel="alternate" hreflang="es" href="https://higerotech.com/" />
   <link rel="alternate" hreflang="en" href="https://higerotech.com/?lang=en" />
@@ -28,7 +29,7 @@
   <meta name="twitter:description" content="Consultoría tecnológica AI-First para el B2B venezolano. Sistemas distribuidos, pasarelas de pago multimoneda y plataformas Edge-First." />
   <meta name="twitter:image" content="https://higerotech.com/assets/og-card.png" />
 
-  <link rel="icon" type="image/svg+xml" href="assets/isotipo.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/isotipo_adaptable.svg" />
   <link rel="apple-touch-icon" href="assets/isotipo_charcoal_lg.png" />
 
   <!-- Fuentes autoalojadas: sin dependencia de CDN externo (ADR-0004) -->
@@ -87,34 +88,117 @@
   <!-- Si el JS no corre, el contenido con .reveal debe seguir siendo visible -->
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <style>
-    /* ─── Design Tokens (Brand: Higerotech) ─────────── */
+    /* ─── Design Tokens (Brand: Higerotech) ─────────────
+       Tema CLARO por defecto, como pide el manual de marca (regla 60/30/10:
+       60 % blancos y claros, 30 % Azul Cielo y Antracita para la estructura,
+       10 % Terracota para dirigir la acción). El tema oscuro se activa solo
+       cuando el sistema del visitante lo pide (prefers-color-scheme).
+
+       Los colores de marca se conservan tal cual (--teal, --coral, --sage) para
+       fondos, bordes y botones. Para TEXTO sobre fondo claro se usan sus
+       variantes "-ink": el Azul Cielo #8AD6CC da 1,67:1 sobre blanco y no
+       alcanza ni el 3:1 de texto grande. Contrastes medidos (WCAG 2.x):
+         --text #2D3134 · 13,1:1 sobre #FFF · 11,8:1 sobre --surface-sky
+         --text-muted #535C63 · 6,8:1 / 6,1:1
+         --text-dim #5E6870 · 5,7:1 / 5,1:1
+         --teal-ink #1F7268 · 5,7:1 / 5,2:1
+         --coral-ink #B4383A · 5,9:1 / 5,3:1
+         --sage-ink #47665F · 6,3:1 / 5,7:1
+         botón Terracota: #2A0F0F sobre #F97171 · 6,5:1 */
     :root {
-      --ink:      #15181B;   /* deep base background */
-      --dark:     #1E2226;   /* primary surface */
-      --dark-2:   #262B30;   /* anthracite */
-      --dark-3:   #2D3134;   /* card / elevated */
-      --dark-4:   #353B41;   /* hover / border accent */
+      color-scheme: light dark;
       --teal:     #8AD6CC;   /* azul cielo digital */
-      --teal-dim: #6FB9B0;
       --coral:    #F97171;   /* terracota / coral cívico */
       --sage:     #9EBCB6;   /* verde salvia */
-      --white:    #FFFFFF;
-      --text:     #E7ECEF;
-      --text-muted: #97A4AE;   /* 6,97:1 sobre --ink — WCAG AA */
-      /* #6C7882 daba 3,94:1 sobre --ink y 2,9:1 sobre --dark-3: no alcanzaba
-         el 4,5:1 de WCAG AA para texto pequeño. #909EA9 da 6,49:1 sobre --ink
-         y 4,78:1 sobre --dark-3, el peor fondo donde se usa (.svc-num). */
-      --text-dim: #909EA9;
+      --antracita:#2D3134;
+
+      --bg:          #FFFFFF;
+      --surface:     #F6F8F8;   /* secciones alternas */
+      --surface-sky: #E8F6F3;   /* Azul Cielo muy diluido: el 30 % estructural */
+      --card:        #FFFFFF;
+      --card-2:      #F6F8F8;
+      --heading:     #2D3134;
+      --text:        #2D3134;
+      --text-muted:  #535C63;
+      --text-dim:    #5E6870;
+      --teal-ink:    #1F7268;
+      --coral-ink:   #B4383A;
+      --sage-ink:    #47665F;
+      --grad-a:      #1F7268;
+      --grad-b:      #47665F;
+      --on-teal:     #15181B;
+      --border:      rgba(45,49,52,0.10);
+      --border-2:    rgba(45,49,52,0.18);
+      --nav-bg:      rgba(255,255,255,0.86);
+      --nav-bg-solid:#FFFFFF;
+      --chip-bg:     rgba(45,49,52,0.04);
+      --shadow:      0 10px 36px rgba(45,49,52,0.10);
+      --shadow-soft: 0 2px 10px rgba(45,49,52,0.05);
+      --hex-opacity: 0.16;
+
       /* Pilas de respaldo: si la webfont no carga, no debe caer a serif */
       --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      --border:   rgba(255,255,255,0.08);
-      --border-2: rgba(255,255,255,0.14);
       --radius:   14px;
       --radius-lg: 22px;
       --radius-xl: 28px;
       --maxw: 1180px;
-      --shadow:   0 8px 40px rgba(0,0,0,0.35);
+    }
+
+    /* Tokens oscuros. Se aplican a toda la página en modo oscuro y, siempre,
+       a las bandas `.on-dark` (CTA final y pie), que son Antracita en ambos
+       temas: el bloque del 30 % que cierra la página. Mismos valores que el
+       sitio v0.5.0, con los contrastes que ya estaban verificados. */
+    .on-dark {
+      --bg:          #15181B;
+      --surface:     #1E2226;
+      --surface-sky: #1E2226;
+      --card:        #262B30;
+      --card-2:      #2D3134;
+      --heading:     #FFFFFF;
+      --text:        #E7ECEF;
+      --text-muted:  #97A4AE;   /* 6,97:1 sobre #15181B */
+      --text-dim:    #909EA9;   /* 4,78:1 sobre #2D3134, el peor caso */
+      --teal-ink:    #8AD6CC;
+      --coral-ink:   #F97171;
+      --sage-ink:    #9EBCB6;
+      --grad-a:      #8AD6CC;
+      --grad-b:      #9EBCB6;
+      --border:      rgba(255,255,255,0.08);
+      --border-2:    rgba(255,255,255,0.14);
+      --nav-bg:      rgba(21,24,27,0.82);
+      --nav-bg-solid:rgba(21,24,27,0.98);
+      --chip-bg:     rgba(255,255,255,0.05);
+      --shadow:      0 8px 40px rgba(0,0,0,0.35);
+      --shadow-soft: none;
+      --hex-opacity: 0.06;
+      color: var(--text);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:          #15181B;
+        --surface:     #1E2226;
+        --surface-sky: #1A2A2A;
+        --card:        #262B30;
+        --card-2:      #2D3134;
+        --heading:     #FFFFFF;
+        --text:        #E7ECEF;
+        --text-muted:  #97A4AE;
+        --text-dim:    #909EA9;
+        --teal-ink:    #8AD6CC;
+        --coral-ink:   #F97171;
+        --sage-ink:    #9EBCB6;
+        --grad-a:      #8AD6CC;
+        --grad-b:      #9EBCB6;
+        --border:      rgba(255,255,255,0.08);
+        --border-2:    rgba(255,255,255,0.14);
+        --nav-bg:      rgba(21,24,27,0.82);
+        --nav-bg-solid:rgba(21,24,27,0.98);
+        --chip-bg:     rgba(255,255,255,0.05);
+        --shadow:      0 8px 40px rgba(0,0,0,0.35);
+        --shadow-soft: none;
+        --hex-opacity: 0.06;
+      }
     }
 
     /* ─── Reset & Base ──────────────────────────────── */
@@ -130,7 +214,7 @@
        visibility:hidden porque eso lo sacaría del orden de tabulación. */
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 200;
-      background: var(--teal); color: var(--ink);
+      background: var(--antracita); color: #FFFFFF;
       padding: 12px 20px; border-radius: 0 0 8px 0;
       font-family: var(--font-sans); font-size: 15px; font-weight: 700;
     }
@@ -138,37 +222,38 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-sans);
-      background: var(--ink);
+      background: var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
-    h1, h2, h3, h4, h5 { font-family: var(--font-display); }
-    ::selection { background: var(--teal); color: var(--ink); }
-    /* Foco visible para navegación por teclado (WCAG 2.4.7) */
-    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); color: var(--heading); }
+    ::selection { background: var(--teal); color: #15181B; }
+    /* Foco visible para navegación por teclado (WCAG 2.4.7). El Teal-ink
+       cumple el 3:1 de componentes no textuales en ambos temas. */
+    :focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; border-radius: 4px; }
 
     /* ─── Utilities ─────────────────────────────────── */
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
     .tag {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(138,214,204,0.10);
-      border: 1px solid rgba(138,214,204,0.28);
-      color: var(--teal);
+      background: rgba(138,214,204,0.16);
+      border: 1px solid rgba(138,214,204,0.45);
+      color: var(--teal-ink);
       font-size: 12.5px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
       padding: 7px 15px; border-radius: 100px;
     }
     .tag::before {
       content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--teal); box-shadow: 0 0 10px var(--teal);
+      background: var(--teal-ink);
     }
-    .tag.coral { color: var(--coral); border-color: rgba(249,113,113,0.30); background: rgba(249,113,113,0.10); }
-    .tag.coral::before { background: var(--coral); box-shadow: 0 0 10px var(--coral); }
-    .tag.sage { color: var(--sage); border-color: rgba(158,188,182,0.30); background: rgba(158,188,182,0.10); }
-    .tag.sage::before { background: var(--sage); box-shadow: 0 0 10px var(--sage); }
+    .tag.coral { color: var(--coral-ink); border-color: rgba(249,113,113,0.40); background: rgba(249,113,113,0.10); }
+    .tag.coral::before { background: var(--coral); }
+    .tag.sage { color: var(--sage-ink); border-color: rgba(158,188,182,0.55); background: rgba(158,188,182,0.14); }
+    .tag.sage::before { background: var(--sage-ink); }
 
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
     .reveal.in { opacity: 1; transform: none; }
@@ -187,65 +272,63 @@
       .reveal { opacity: 1 !important; transform: none !important; }
     }
 
-    .eyebrow { display:block; text-align:center; }
-
-    /* Buttons */
+    /* Buttons — Terracota es el 10 %: solo para la acción principal. */
     .btn-primary, .btn-secondary, .btn-nav {
       display: inline-flex; align-items: center; gap: 9px;
       font-family: var(--font-sans); cursor: pointer;
       border-radius: 100px; transition: all .2s ease; white-space: nowrap;
     }
     .btn-primary {
-      background: var(--teal); color: var(--ink);
+      background: var(--coral); color: #2A0F0F;
       font-size: 15px; font-weight: 700; padding: 14px 28px;
-      border: none; box-shadow: 0 6px 26px rgba(138,214,204,0.28);
+      border: none; box-shadow: 0 6px 22px rgba(249,113,113,0.30);
     }
-    .btn-primary:hover { background: #9FE0D7; transform: translateY(-2px); box-shadow: 0 10px 34px rgba(138,214,204,0.42); }
+    .btn-primary:hover { background: #FF8585; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(249,113,113,0.40); }
     .btn-secondary {
-      background: transparent; color: var(--text);
+      background: transparent; color: var(--heading);
       font-size: 15px; font-weight: 600; padding: 13px 26px;
       border: 1.5px solid var(--border-2);
     }
-    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+    .btn-secondary:hover { border-color: var(--teal-ink); color: var(--teal-ink); transform: translateY(-2px); }
     .btn-nav {
       background: var(--coral); color: #2A0F0F;
       font-size: 14px; font-weight: 700; padding: 10px 20px; border: none;
-      box-shadow: 0 4px 18px rgba(249,113,113,0.28);
+      box-shadow: 0 4px 16px rgba(249,113,113,0.26);
     }
     .btn-nav:hover { background: #FF8585; transform: translateY(-1px); }
 
     /* ─── Navbar ────────────────────────────────────── */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(21,24,27,0.82);
+      background: var(--nav-bg);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
     /* `width: auto` no es decorativo: el reset pone `max-width: 100%` y el
-       <picture> de abajo sirve dos imagenes de proporcion distinta —el
-       logotipo es 4:1 y el isotipo 1,18:1—, asi que sin el se deformaria una
-       de las dos al estrecharse el contenedor. */
+       <picture> de abajo sirve imagenes de proporcion distinta —el logotipo
+       es 4:1 y el isotipo 1,18:1—, asi que sin el se deformaria una de ellas
+       al estrecharse el contenedor. */
     .nav-logo img { height: 40px; width: auto; }
     .nav-links { display: flex; align-items: center; gap: 30px; }
     .nav-links a { font-size: 14.5px; font-weight: 500; color: var(--text-muted); transition: color .2s; }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-links a:focus-visible { color: var(--teal); }
+    .nav-links a:hover { color: var(--teal-ink); }
+    .nav-links a:focus-visible { color: var(--teal-ink); }
     .nav-right { display: flex; align-items: center; gap: 16px; }
 
     /* Botón hamburguesa — solo visible en el breakpoint móvil */
     .nav-toggle {
       display: none; align-items: center; justify-content: center;
       width: 42px; height: 42px; padding: 0;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      border-radius: 12px; color: var(--text); cursor: pointer; transition: all .2s;
+      background: var(--chip-bg); border: 1px solid var(--border-2);
+      border-radius: 12px; color: var(--heading); cursor: pointer; transition: all .2s;
     }
-    .nav-toggle:hover { border-color: var(--teal); color: var(--teal); }
+    .nav-toggle:hover { border-color: var(--teal-ink); color: var(--teal-ink); }
     .nav-toggle .ic-close { display: none; }
     .nav-toggle[aria-expanded="true"] .ic-open { display: none; }
     .nav-toggle[aria-expanded="true"] .ic-close { display: block; }
     .lang-toggle {
-      display: flex; align-items: center; background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; background: var(--chip-bg);
       border: 1px solid var(--border); border-radius: 100px; padding: 3px; gap: 2px;
     }
     .lang-btn {
@@ -253,22 +336,26 @@
       font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--text-dim);
       padding: 5px 11px; border-radius: 100px; transition: all .2s;
     }
-    .lang-btn.active { background: var(--teal); color: var(--ink); }
+    .lang-btn.active { background: var(--antracita); color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .lang-btn.active { background: var(--teal); color: var(--on-teal); } }
 
     /* ─── Hero ──────────────────────────────────────── */
     .hero { position: relative; overflow: hidden; padding: 104px 0 110px; }
     .hero::before {
       content: ''; position: absolute; inset: 0; pointer-events: none;
       background:
-        radial-gradient(circle at 78% 28%, rgba(138,214,204,0.13) 0%, transparent 52%),
-        radial-gradient(circle at 12% 88%, rgba(249,113,113,0.09) 0%, transparent 48%),
-        radial-gradient(circle at 50% 0%, rgba(158,188,182,0.06) 0%, transparent 60%);
+        radial-gradient(circle at 78% 28%, rgba(138,214,204,0.26) 0%, transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(249,113,113,0.10) 0%, transparent 48%),
+        radial-gradient(circle at 50% 0%, rgba(158,188,182,0.12) 0%, transparent 60%);
     }
     .hero-grid {
-      position: absolute; inset: 0; opacity: 0.06; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104'%3E%3Cpolygon points='30,2 58,17 58,47 30,62 2,47 2,17' fill='none' stroke='%238AD6CC' stroke-width='1'/%3E%3Cpolygon points='30,62 58,77 58,102 30,102 2,102 2,77' fill='none' stroke='%238AD6CC' stroke-width='1'/%3E%3C/svg%3E");
+      position: absolute; inset: 0; opacity: var(--hex-opacity); pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104'%3E%3Cpolygon points='30,2 58,17 58,47 30,62 2,47 2,17' fill='none' stroke='%231F7268' stroke-width='1'/%3E%3Cpolygon points='30,62 58,77 58,102 30,102 2,102 2,77' fill='none' stroke='%231F7268' stroke-width='1'/%3E%3C/svg%3E");
       -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 75%);
       mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 75%);
+    }
+    @media (prefers-color-scheme: dark) {
+      .hero-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104'%3E%3Cpolygon points='30,2 58,17 58,47 30,62 2,47 2,17' fill='none' stroke='%238AD6CC' stroke-width='1'/%3E%3Cpolygon points='30,62 58,77 58,102 30,102 2,102 2,77' fill='none' stroke='%238AD6CC' stroke-width='1'/%3E%3C/svg%3E"); }
     }
     .hero-inner { position: relative; display: flex; align-items: center; gap: 56px; }
     .hero-content { flex: 1; max-width: 660px; }
@@ -278,79 +365,74 @@
       letter-spacing: -0.03em; margin-bottom: 24px;
     }
     .hero-title .grad {
-      background: linear-gradient(120deg, var(--teal), var(--sage));
+      background: linear-gradient(120deg, var(--grad-a), var(--grad-b));
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-subtitle {
       font-size: clamp(16px, 2vw, 19px); font-weight: 400; line-height: 1.68;
-      color: var(--text-muted); margin-bottom: 38px; max-width: 540px;
+      color: var(--text-muted); margin-bottom: 38px; max-width: 560px;
     }
     .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
     .hero-visual { flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; }
     .hero-glow {
       position: absolute; width: 320px; height: 320px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(138,214,204,0.22), transparent 70%);
+      background: radial-gradient(circle, rgba(138,214,204,0.38), transparent 70%);
       filter: blur(8px);
     }
     .hero-isotipo { width: 300px; height: 300px; position: relative; animation: float 6s ease-in-out infinite; }
     @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-16px) } }
     .hero-ring {
-      position: absolute; border: 1px dashed rgba(138,214,204,0.25); border-radius: 50%;
+      position: absolute; border: 1px dashed rgba(31,114,104,0.30); border-radius: 50%;
       animation: spin 38s linear infinite;
     }
     .hero-ring.r1 { width: 380px; height: 380px; }
-    .hero-ring.r2 { width: 470px; height: 470px; border-color: rgba(249,113,113,0.16); animation-duration: 60s; animation-direction: reverse; }
+    .hero-ring.r2 { width: 470px; height: 470px; border-color: rgba(249,113,113,0.30); animation-duration: 60s; animation-direction: reverse; }
     @keyframes spin { to { transform: rotate(360deg) } }
 
     .hero-stats {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
       margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border);
     }
-    .stat-value { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--teal); letter-spacing: -0.02em; }
-    .stat-value.coral { color: var(--coral); }
-    .stat-value.sage { color: var(--sage); }
+    .stat-value { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--teal-ink); letter-spacing: -0.02em; }
+    .stat-value.coral { color: var(--coral-ink); }
+    .stat-value.sage { color: var(--sage-ink); }
     .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
 
     /* ─── Section scaffolding ───────────────────────── */
-    section.block { padding: 100px 0; position: relative; }
-    .section-head { text-align: center; max-width: 660px; margin: 0 auto 60px; }
+    section.block { padding: 100px 0; position: relative; background: var(--bg); }
+    section.block.alt { background: var(--surface); }
+    section.block.sky { background: var(--surface-sky); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 60px; }
     .section-head .tag { margin-bottom: 20px; }
     .section-title {
       font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.025em;
       line-height: 1.12; margin-bottom: 16px;
     }
-    .section-title .accent { color: var(--teal); }
+    .section-title .accent, .cta-title .accent { color: var(--teal-ink); }
     .section-sub { font-size: 17px; color: var(--text-muted); line-height: 1.65; }
 
-    /* ─── Logos / duality strip ─────────────────────── */
-    .duality { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .duality-inner { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding: 30px 0; text-align: center; }
-    .duality-inner p { font-size: 15.5px; color: var(--text-muted); max-width: 760px; line-height: 1.6; }
-    .duality-inner strong { color: var(--text); font-weight: 600; }
-    .pill-pair { display: inline-flex; gap: 10px; }
-    .pill { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 100px; }
-    .pill.tierra { background: rgba(249,113,113,0.12); color: var(--coral); border: 1px solid rgba(249,113,113,0.25); }
-    .pill.cielo { background: rgba(138,214,204,0.12); color: var(--teal); border: 1px solid rgba(138,214,204,0.25); }
+    /* Tarjeta base compartida: blanca con sombra suave en claro, superficie
+       elevada en oscuro. */
+    .pain-card, .svc-card, .extra-card, .triad-card, .bolts, .comp-card, .val-card, .sla-card, .erpi-feat, .erpi-aside, .about-card {
+      background: var(--card); border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
 
     /* ─── Pains grid ────────────────────────────────── */
-    .pains { background: var(--ink); }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .pain-card {
-      background: linear-gradient(180deg, var(--dark-2), var(--dark));
-      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      border-radius: var(--radius-lg);
       padding: 28px 24px; transition: transform .25s, border-color .25s;
     }
-    .pain-card:hover { transform: translateY(-4px); border-color: rgba(249,113,113,0.4); }
-    .pain-ic { width: 46px; height: 46px; margin-bottom: 16px; color: var(--coral); }
-    .pain-card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; color: var(--white); }
+    .pain-card:hover { transform: translateY(-4px); border-color: rgba(249,113,113,0.5); }
+    .pain-ic { width: 46px; height: 46px; margin-bottom: 16px; color: var(--coral-ink); }
+    .pain-card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; }
     .pain-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
     /* ─── Services spectrum ─────────────────────────── */
-    .services { background: var(--dark); }
     .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .svc-card {
-      position: relative; background: var(--dark-3);
-      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      position: relative; border-radius: var(--radius-xl);
       padding: 36px 32px; overflow: hidden;
       transition: transform .28s, border-color .28s, box-shadow .28s;
     }
@@ -361,24 +443,43 @@
     .svc-card:hover { transform: translateY(-6px); border-color: var(--border-2); box-shadow: var(--shadow); }
     .svc-card:hover::after { opacity: 1; }
     .svc-num { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--text-dim); margin-bottom: 18px; }
-    .svc-ic { width: 54px; height: 54px; margin-bottom: 20px; color: var(--teal); }
-    .svc-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: var(--white); letter-spacing: -0.01em; }
+    .svc-ic { width: 54px; height: 54px; margin-bottom: 20px; color: var(--teal-ink); }
+    .svc-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
     .svc-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.66; margin-bottom: 18px; }
     .svc-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
     .svc-list li { display: flex; gap: 9px; font-size: 13.5px; color: var(--text); align-items: flex-start; }
-    .svc-list li svg { flex-shrink: 0; margin-top: 3px; color: var(--teal); }
+    .svc-list li svg { flex-shrink: 0; margin-top: 3px; color: var(--teal-ink); }
 
     .extra-svc { display:grid; grid-template-columns: repeat(2,1fr); gap:24px; margin-top:24px; }
-    .extra-card { display:flex; gap:18px; align-items:flex-start; background: var(--dark-3); border:1px solid var(--border); border-radius: var(--radius-lg); padding:26px 28px; }
-    .extra-card .svc-ic { width:42px; height:42px; margin:0; color: var(--sage); }
-    .extra-card h3 { font-size:17px; margin-bottom:6px; color: var(--white); }
+    .extra-card { display:flex; gap:18px; align-items:flex-start; border-radius: var(--radius-lg); padding:26px 28px; }
+    .extra-card .svc-ic { width:42px; height:42px; margin:0; color: var(--sage-ink); }
+    .extra-card h3 { font-size:17px; margin-bottom:6px; }
     .extra-card p { font-size:14px; color: var(--text-muted); line-height:1.6; }
 
+    /* ─── ERPi (producto) ───────────────────────────── */
+    .erpi-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: start; }
+    .erpi-feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .erpi-feat { border-radius: var(--radius-lg); padding: 28px 26px; }
+    .erpi-feat .ic {
+      width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(138,214,204,0.22); color: var(--teal-ink);
+    }
+    .erpi-feat h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .erpi-feat p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .erpi-aside { border-radius: var(--radius-xl); padding: 34px 32px; }
+    .erpi-aside h3 { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
+    .erpi-icp { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .erpi-icp li { display: flex; gap: 12px; align-items: flex-start; }
+    .erpi-icp li svg { flex-shrink: 0; margin-top: 3px; color: var(--teal-ink); }
+    .erpi-icp strong { display: block; font-size: 15px; color: var(--heading); font-weight: 600; }
+    .erpi-icp span { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    .erpi-note { font-size: 13px; color: var(--text-dim); margin-top: 14px; line-height: 1.5; }
+
     /* ─── Methodology (AI-DLC) ──────────────────────── */
-    .method { background: var(--ink); position: relative; }
-    .triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
+    .triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
     .triad-card {
-      background: var(--dark-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      border-radius: var(--radius-lg);
       padding: 32px 28px; position: relative; transition: transform .25s, border-color .25s;
     }
     .triad-card:hover { transform: translateY(-4px); border-color: var(--border-2); }
@@ -387,98 +488,111 @@
       width: 52px; height: 52px; border-radius: 14px; margin-bottom: 18px;
       font-family: var(--font-display); font-weight: 700; font-size: 20px;
     }
-    .triad-card:nth-child(1) .triad-badge { background: rgba(138,214,204,0.14); color: var(--teal); }
-    .triad-card:nth-child(2) .triad-badge { background: rgba(158,188,182,0.14); color: var(--sage); }
-    .triad-card:nth-child(3) .triad-badge { background: rgba(249,113,113,0.14); color: var(--coral); }
-    .triad-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; color: var(--white); }
+    .triad-card:nth-child(1) .triad-badge { background: rgba(138,214,204,0.22); color: var(--teal-ink); }
+    .triad-card:nth-child(2) .triad-badge { background: rgba(158,188,182,0.24); color: var(--sage-ink); }
+    .triad-card:nth-child(3) .triad-badge { background: rgba(249,113,113,0.14); color: var(--coral-ink); }
+    .triad-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
     .triad-card .role { font-size: 12.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); margin-bottom: 14px; }
     .triad-card p { font-size: 14px; color: var(--text-muted); line-height: 1.64; }
 
-    .bolts { background: var(--dark-2); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; }
+    .bolts { border-radius: var(--radius-xl); padding: 40px; }
     .bolts-head { display:flex; align-items:center; gap:14px; margin-bottom: 28px; flex-wrap: wrap; }
-    .bolts-head h3 { font-size: 22px; font-weight: 600; color: var(--white); }
-    .bolts-head .lightning { color: var(--coral); }
+    .bolts-head h3 { font-size: 22px; font-weight: 600; }
+    .bolts-head .lightning { color: var(--coral-ink); }
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
     .step { position: relative; padding: 0 22px; }
     .step:not(:last-child)::before {
       content: ''; position: absolute; top: 16px; left: 50%; right: -50%; height: 2px;
-      background: linear-gradient(90deg, var(--teal), rgba(138,214,204,0.1));
+      background: linear-gradient(90deg, var(--teal), rgba(138,214,204,0.15));
     }
     .step-dot {
       position: relative; width: 34px; height: 34px; border-radius: 50%;
-      background: var(--ink); border: 2px solid var(--teal); color: var(--teal);
+      background: var(--card); border: 2px solid var(--teal-ink); color: var(--teal-ink);
       display:flex; align-items:center; justify-content:center; font-family: var(--font-display); font-weight:700; font-size:14px;
       margin-bottom: 16px; z-index: 1;
     }
-    .step h4 { font-size: 15.5px; font-weight: 600; color: var(--white); margin-bottom: 7px; }
+    .step h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 7px; }
     .step p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
-    /* ─── Architecture ──────────────────────────────── */
-    .arch { background: var(--dark); }
+    /* ─── Arquitectura y cumplimiento ───────────────── */
     .arch-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
     .arch-feats { display: flex; flex-direction: column; gap: 22px; }
     .arch-feat { display: flex; gap: 16px; align-items: flex-start; }
-    .arch-feat .ic { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(138,214,204,0.12); color: var(--teal); display:flex; align-items:center; justify-content:center; }
-    .arch-feat h3 { font-size: 16.5px; font-weight: 600; color: var(--white); margin-bottom: 5px; }
+    .arch-feat .ic { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(138,214,204,0.22); color: var(--teal-ink); display:flex; align-items:center; justify-content:center; }
+    .arch-feat h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 5px; }
     .arch-feat p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .sla-card {
-      background: linear-gradient(160deg, var(--dark-3), var(--dark-2));
-      border: 1px solid var(--border-2); border-radius: var(--radius-xl); padding: 36px;
-    }
+    .sla-card { border-radius: var(--radius-xl); padding: 36px; }
     .sla-card .tag { margin-bottom: 22px; }
     .sla-row { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border); }
     .sla-row:last-child { border-bottom: none; }
-    .sla-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--teal); }
-    .sla-row:nth-child(3) .sla-num { color: var(--sage); }
-    .sla-row:nth-child(4) .sla-num { color: var(--coral); }
+    .sla-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--teal-ink); }
+    .sla-row:nth-child(3) .sla-num { color: var(--sage-ink); }
+    .sla-row:nth-child(4) .sla-num { color: var(--coral-ink); }
     .sla-desc { text-align: right; }
-    .sla-desc .t { font-size: 14px; font-weight: 600; color: var(--white); }
+    .sla-desc .t { font-size: 14px; font-weight: 600; color: var(--heading); }
     .sla-desc .s { font-size: 12.5px; color: var(--text-muted); }
 
-    /* ─── Compliance ────────────────────────────────── */
-    .compliance { background: var(--ink); }
+    /* El cumplimiento vive dentro de la sección de arquitectura, pero conserva
+       su ancla (#cumplimiento) para no romper enlaces ya compartidos.
+       scroll-margin compensa la barra fija al saltar al ancla. */
+    .comp-block { margin-top: 72px; scroll-margin-top: 90px; }
+    .comp-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .comp-head .tag { margin-bottom: 16px; }
+    .comp-head h3 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .comp-head h3 .accent { color: var(--teal-ink); }
+    .comp-head p { font-size: 16px; color: var(--text-muted); line-height: 1.6; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .comp-card {
-      background: var(--dark-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      border-radius: var(--radius-lg);
       padding: 32px 28px; transition: transform .25s, border-color .25s;
     }
     .comp-card:hover { transform: translateY(-4px); border-color: var(--border-2); }
-    .comp-ic { width: 48px; height: 48px; color: var(--sage); margin-bottom: 18px; }
-    .comp-card .kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--coral); font-weight: 600; margin-bottom: 8px; }
-    .comp-card h3 { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .comp-ic { width: 48px; height: 48px; color: var(--sage-ink); margin-bottom: 18px; }
+    .comp-card .kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--coral-ink); font-weight: 600; margin-bottom: 8px; }
+    .comp-card h4 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--heading); }
     .comp-card p { font-size: 14px; color: var(--text-muted); line-height: 1.62; }
 
-    /* ─── Values ────────────────────────────────────── */
-    .values { background: var(--dark); }
+    /* ─── Empresa ───────────────────────────────────── */
+    .about-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; margin-bottom: 56px; }
+    .about-text p { font-size: 16.5px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+    .about-text p strong { color: var(--heading); font-weight: 600; }
+    .about-card { border-radius: var(--radius-xl); padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+    .duo { display: flex; gap: 16px; align-items: flex-start; }
+    .duo .pill { flex-shrink: 0; }
+    .duo p { font-size: 14.5px; color: var(--text-muted); line-height: 1.6; }
+    .pill { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 100px; white-space: nowrap; }
+    .pill.tierra { background: rgba(45,49,52,0.08); color: var(--heading); border: 1px solid var(--border-2); }
+    .pill.cielo { background: rgba(138,214,204,0.22); color: var(--teal-ink); border: 1px solid rgba(138,214,204,0.5); }
+    .values-title { font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 24px; }
     .val-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-    .val-card { background: var(--dark-3); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 22px; transition: transform .25s, border-color .25s; }
-    .val-card:hover { transform: translateY(-4px); border-color: var(--teal); }
-    .val-ic { width: 38px; height: 38px; color: var(--teal); margin-bottom: 14px; }
-    .val-card h3 { font-size: 15.5px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .val-card { border-radius: var(--radius); padding: 26px 22px; transition: transform .25s, border-color .25s; }
+    .val-card:hover { transform: translateY(-4px); border-color: var(--teal-ink); }
+    .val-ic { width: 38px; height: 38px; color: var(--teal-ink); margin-bottom: 14px; }
+    .val-card h4 { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; margin-bottom: 8px; color: var(--heading); }
     .val-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
-    /* ─── CTA Band ──────────────────────────────────── */
-    .cta-band { position: relative; overflow: hidden; padding: 96px 0; background: var(--dark-2); }
+    /* ─── CTA Band (Antracita en ambos temas) ───────── */
+    .cta-band { position: relative; overflow: hidden; padding: 96px 0; background: var(--antracita); }
+    @media (prefers-color-scheme: dark) { .cta-band { background: #1E2226; } }
     .cta-band::before {
       content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 120%, rgba(138,214,204,0.18) 0%, transparent 60%),
-                  radial-gradient(ellipse at 50% -20%, rgba(249,113,113,0.10) 0%, transparent 55%);
+      background: radial-gradient(ellipse at 50% 120%, rgba(138,214,204,0.20) 0%, transparent 60%),
+                  radial-gradient(ellipse at 50% -20%, rgba(249,113,113,0.12) 0%, transparent 55%);
     }
     .cta-inner { position: relative; text-align: center; max-width: 680px; margin: 0 auto; }
     .cta-inner .tag { margin-bottom: 22px; }
     .cta-title { font-size: clamp(30px, 4.4vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 18px; }
-    .cta-title .accent { color: var(--teal); }
     .cta-sub { font-size: 17.5px; color: var(--text-muted); margin-bottom: 36px; line-height: 1.6; }
     .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
-    /* ─── Footer ────────────────────────────────────── */
-    footer { background: var(--ink); border-top: 1px solid var(--border); padding: 56px 0 32px; }
+    /* ─── Footer (Antracita en ambos temas) ─────────── */
+    footer { background: #15181B; border-top: 1px solid var(--border); padding: 56px 0 32px; }
     .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
-    .footer-brand img { height: 38px; margin-bottom: 16px; }
+    .footer-brand img { height: 38px; width: auto; margin-bottom: 16px; }
     .footer-brand p { font-size: 14px; color: var(--text-muted); line-height: 1.6; max-width: 300px; }
     .footer-col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text); margin-bottom: 16px; font-weight: 600; }
     .footer-col a { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 11px; transition: color .2s; }
-    .footer-col a:hover { color: var(--teal); }
+    .footer-col a:hover { color: var(--teal-ink); }
     .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-top: 26px; border-top: 1px solid var(--border); }
     .footer-bottom p { font-size: 13px; color: var(--text-dim); }
     .footer-bottom .madein { font-size: 13px; color: var(--text-dim); display:flex; align-items:center; gap:7px; }
@@ -487,12 +601,12 @@
     /* ─── Responsive ────────────────────────────────── */
     @media (max-width: 980px) {
       .nav-toggle { display: inline-flex; }
-      /* El menú pasa a panel desplegable en vez de desaparecer: antes las cuatro
+      /* El menú pasa a panel desplegable en vez de desaparecer: antes las
          secciones quedaban inalcanzables en móvil salvo por scroll manual. */
       .nav-links {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
         flex-direction: column; align-items: stretch; gap: 0;
-        background: rgba(21,24,27,0.98);
+        background: var(--nav-bg-solid);
         backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         border-bottom: 1px solid var(--border);
         padding: 6px 24px 18px; box-shadow: var(--shadow);
@@ -506,7 +620,7 @@
       .hero-subtitle { max-width: 100%; margin-left:auto; margin-right:auto; }
       .hero-isotipo { width: 220px; height: 220px; }
       .hero-ring.r1 { width:280px; height:280px } .hero-ring.r2 { width:340px; height:340px }
-      .arch-inner { grid-template-columns: 1fr; gap: 36px; }
+      .arch-inner, .erpi-inner, .about-inner { grid-template-columns: 1fr; gap: 36px; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .svc-grid, .triad, .grid-3 { grid-template-columns: 1fr; }
       .extra-svc { grid-template-columns: 1fr; }
@@ -517,11 +631,12 @@
     }
     @media (max-width: 560px) {
       .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 22px; }
-      .grid-4 { grid-template-columns: 1fr; }
+      .grid-4, .erpi-feats { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .step::before { display:none !important; }
       .val-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
+      .duo { flex-direction: column; gap: 8px; }
       section.block { padding: 72px 0; }
     }
   </style>
@@ -538,16 +653,19 @@
     <div class="container nav-inner">
       <!-- Por debajo de 560px el logotipo completo (160px de ancho) se come un
            tercio de la barra, asi que cede el sitio al isotipo (47px). El
-           <picture> descarga UNA sola de las dos, y el isotipo ya viene en
-           cache: es el favicon y el adorno del hero. En movil, ademas, ahorra
-           los 11 KB del PNG. El alt vive en el <img>, que es donde el lector
-           de pantalla lo busca en ambos casos. -->
-      <a href="#inicio" class="nav-logo"><picture><source media="(max-width: 560px)" srcset="assets/isotipo.svg" /><img src="assets/logo_white_trans.png" alt="Higerotech — inicio" /></picture></a>
+           isotipo es un SVG que cambia el color de su trazo con el tema del
+           sistema, asi que una sola fuente sirve a ambos. Por encima de 560px
+           el logotipo es Antracita sobre fondo claro y blanco en modo oscuro.
+           El <picture> descarga UNA sola imagen, y el isotipo ya viene en
+           cache: es el favicon y el adorno del hero. El alt vive en el <img>,
+           que es donde el lector de pantalla lo busca en todos los casos. -->
+      <a href="#inicio" class="nav-logo"><picture><source media="(max-width: 560px)" srcset="assets/isotipo_adaptable.svg" /><source media="(prefers-color-scheme: dark)" srcset="assets/logo_white_trans.png" /><img src="assets/logo_antracita_trans.png" alt="Higerotech — inicio" /></picture></a>
       <div class="nav-links" id="nav-links">
         <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="#erpi" data-es="ERPi" data-en="ERPi">ERPi</a>
         <a href="#metodologia" data-es="Metodología" data-en="Methodology">Metodología</a>
         <a href="#arquitectura" data-es="Arquitectura" data-en="Architecture">Arquitectura</a>
-        <a href="#cumplimiento" data-es="Cumplimiento" data-en="Compliance">Cumplimiento</a>
+        <a href="#empresa" data-es="Empresa" data-en="Company">Empresa</a>
       </div>
       <div class="nav-right">
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
@@ -576,13 +694,13 @@
       <div class="hero-inner">
         <div class="hero-content">
           <h1 class="hero-title" data-es="Tecnología resiliente que <span class='grad'>no se detiene jamás</span>" data-en="Resilient technology that <span class='grad'>never stops</span>">Tecnología resiliente que <span class="grad">no se detiene jamás</span></h1>
-          <p class="hero-subtitle" data-es="Somos la consultora AI-First del B2B venezolano. Diseñamos sistemas distribuidos, pasarelas de pago multimoneda y plataformas Edge-First que mantienen tu operación en marcha pese a los cortes eléctricos, la fricción cambiaria y la complejidad regulatoria." data-en="We are Venezuela's AI-First B2B consultancy. We design distributed systems, multi-currency payment gateways and Edge-First platforms that keep your operation running despite power outages, currency friction and regulatory complexity.">Somos la consultora AI-First del B2B venezolano. Diseñamos sistemas distribuidos, pasarelas de pago multimoneda y plataformas Edge-First que mantienen tu operación en marcha pese a los cortes eléctricos, la fricción cambiaria y la complejidad regulatoria.</p>
+          <p class="hero-subtitle" data-es="Consultora AI-First para empresas B2B en Venezuela. Sistemas que nunca se caen, pagos multimoneda sin errores y cumplimiento por diseño, aunque se vaya la luz o cambie la norma." data-en="An AI-First consultancy for B2B companies in Venezuela. Systems that never go down, error-free multi-currency payments and compliance by design, even when the power goes out or the rules change.">Consultora AI-First para empresas B2B en Venezuela. Sistemas que nunca se caen, pagos multimoneda sin errores y cumplimiento por diseño, aunque se vaya la luz o cambie la norma.</p>
           <div class="hero-actions">
             <a href="#contacto" class="btn-primary">
-              <span data-es="Agendar diagnóstico" data-en="Book a diagnosis">Agendar diagnóstico</span>
+              <span data-es="Agenda un diagnóstico" data-en="Book a diagnosis">Agenda un diagnóstico</span>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#servicios" class="btn-secondary"><span data-es="Ver servicios" data-en="Explore services">Ver servicios</span></a>
+            <a href="#erpi" class="btn-secondary"><span data-es="Conoce ERPi" data-en="Discover ERPi">Conoce ERPi</span></a>
           </div>
           <div class="hero-stats">
             <div class="stat-item">
@@ -607,27 +725,14 @@
           <div class="hero-glow"></div>
           <div class="hero-ring r1"></div>
           <div class="hero-ring r2"></div>
-          <img src="assets/isotipo.svg" alt="" role="presentation" class="hero-isotipo" />
+          <img src="assets/isotipo_adaptable.svg" alt="" role="presentation" class="hero-isotipo" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Duality strip ─────────────────────────────── -->
-  <div class="duality">
-    <div class="container duality-inner">
-      <span class="pill-pair">
-        <span class="pill tierra" data-es="Higero · Tierra" data-en="Higero · Earth">Higero · Tierra</span>
-        <span class="pill cielo" data-es="tech · Cielo" data-en="tech · Sky">tech · Cielo</span>
-      </span>
-      <p data-es="<strong>Cercanía real con rigor técnico de clase mundial.</strong> Entendemos las fricciones locales —desde la intermitencia eléctrica hasta el IGTF— y las resolvemos con estándares de ingeniería globales." data-en="<strong>Local closeness with world-class technical rigor.</strong> We understand local friction —from power instability to the IGTF tax— and solve it with global engineering standards.">
-        <strong>Cercanía real con rigor técnico de clase mundial.</strong> Entendemos las fricciones locales —desde la intermitencia eléctrica hasta el IGTF— y las resolvemos con estándares de ingeniería globales.
-      </p>
-    </div>
-  </div>
-
   <!-- ── Pains ─────────────────────────────────────── -->
-  <section class="block pains" id="dolores">
+  <section class="block alt pains" id="dolores">
     <div class="container">
       <div class="section-head reveal">
         <span class="tag coral" data-es="El contexto venezolano" data-en="The Venezuelan context">El contexto venezolano</span>
@@ -725,6 +830,56 @@
     </div>
   </section>
 
+  <!-- ── ERPi (producto propio) ────────────────────── -->
+  <section class="block sky erpi" id="erpi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag coral" data-es="Producto · ERP Intelligence" data-en="Product · ERP Intelligence">Producto · ERP Intelligence</span>
+        <h2 class="section-title" data-es="ERPi, el ERP que <span class='accent'>trabaja cuando se va la luz</span>" data-en="ERPi, the ERP that <span class='accent'>keeps working when the power goes out</span>">ERPi, el ERP que <span class="accent">trabaja cuando se va la luz</span></h2>
+        <p class="section-sub" data-es="Llevamos lo que aprendimos en consultoría a un producto: un ERP en la nube, con IA y pensado para Venezuela, que sigue vendiendo, facturando y cobrando sin internet." data-en="We turned what we learned in consulting into a product: a cloud ERP with AI, built for Venezuela, that keeps selling, invoicing and collecting without internet.">Llevamos lo que aprendimos en consultoría a un producto: un ERP en la nube, con IA y pensado para Venezuela, que sigue vendiendo, facturando y cobrando sin internet.</p>
+      </div>
+
+      <div class="erpi-inner reveal">
+        <div class="erpi-feats">
+          <div class="erpi-feat">
+            <div class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+            <h3 data-es="Opera sin internet" data-en="Works offline">Opera sin internet</h3>
+            <p data-es="Un nodo local mantiene cada sucursal vendiendo durante cortes de más de 24 horas y sincroniza todo al volver la conexión, sin duplicados." data-en="A local node keeps each branch selling through outages of more than 24 hours and syncs everything when the connection returns, with no duplicates.">Un nodo local mantiene cada sucursal vendiendo durante cortes de más de 24 horas y sincroniza todo al volver la conexión, sin duplicados.</p>
+          </div>
+          <div class="erpi-feat">
+            <div class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h6M9 12h6M10 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <h3 data-es="IGTF exacto, siempre" data-en="Exact IGTF, every time">IGTF exacto, siempre</h3>
+            <p data-es="El impuesto se calcula con reglas fijas y auditables, no con IA generativa. Cuando cambia la norma, la actualización llega en menos de 48 horas." data-en="The tax is calculated with fixed, auditable rules, not generative AI. When the law changes, the update ships in under 48 hours.">El impuesto se calcula con reglas fijas y auditables, no con IA generativa. Cuando cambia la norma, la actualización llega en menos de 48 horas.</p>
+          </div>
+          <div class="erpi-feat">
+            <div class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <h3 data-es="Agentes que cobran, compran y proyectan caja" data-en="Agents that collect, purchase and forecast cash">Agentes que cobran, compran y proyectan caja</h3>
+            <p data-es="Automatizan el trabajo repetitivo con frenos de seguridad en tres capas: lo crítico es determinista y lo sensible siempre pasa por una persona." data-en="They automate repetitive work with three layers of safeguards: critical steps are deterministic and sensitive ones always go through a person.">Automatizan el trabajo repetitivo con frenos de seguridad en tres capas: lo crítico es determinista y lo sensible siempre pasa por una persona.</p>
+          </div>
+          <div class="erpi-feat">
+            <div class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3 data-es="Hecho para Venezuela" data-en="Built for Venezuela">Hecho para Venezuela</h3>
+            <p data-es="IGTF, NIC 29, SENIAT y diferencial cambiario BCV de serie, con un programa para que tu contador trabaje desde el mismo sistema." data-en="IGTF, IAS 29, SENIAT and BCV exchange-rate differences built in, with a program so your accountant works from the same system.">IGTF, NIC 29, SENIAT y diferencial cambiario BCV de serie, con un programa para que tu contador trabaje desde el mismo sistema.</p>
+          </div>
+        </div>
+
+        <aside class="erpi-aside" aria-labelledby="erpi-para-quien">
+          <h3 id="erpi-para-quien" data-es="Pensado para" data-en="Designed for">Pensado para</h3>
+          <ul class="erpi-icp">
+            <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong data-es="Retail con varias sucursales" data-en="Multi-branch retail">Retail con varias sucursales</strong><span data-es="Farmacias, ferreterías y panaderías de 2 a 15 tiendas." data-en="Pharmacies, hardware stores and bakeries with 2 to 15 locations.">Farmacias, ferreterías y panaderías de 2 a 15 tiendas.</span></div></li>
+            <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong data-es="Distribuidoras B2B" data-en="B2B distributors">Distribuidoras B2B</strong><span data-es="Consumo masivo, de 15 a 80 empleados." data-en="Consumer goods, 15 to 80 employees.">Consumo masivo, de 15 a 80 empleados.</span></div></li>
+            <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong data-es="PYMEs y sus contadores" data-en="SMBs and their accountants">PYMEs y sus contadores</strong><span data-es="Empresas de 3 a 15 personas que llevan la contabilidad con un CPA." data-en="Companies of 3 to 15 people whose books are kept by a CPA.">Empresas de 3 a 15 personas que llevan la contabilidad con un CPA.</span></div></li>
+          </ul>
+          <a href="mailto:contacto@higerotech.com?subject=Piloto%20ERPi" class="btn-primary">
+            <span data-es="Solicita un piloto" data-en="Request a pilot">Solicita un piloto</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="erpi-note" data-es="Estamos eligiendo las primeras empresas piloto. Te respondemos en un día hábil." data-en="We are selecting our first pilot companies. We reply within one business day.">Estamos eligiendo las primeras empresas piloto. Te respondemos en un día hábil.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Methodology AI-DLC ────────────────────────── -->
   <section class="block method" id="metodologia">
     <div class="container">
@@ -787,10 +942,10 @@
   </section>
 
   <!-- ── Architecture ──────────────────────────────── -->
-  <section class="block arch" id="arquitectura">
+  <section class="block alt arch" id="arquitectura">
     <div class="container">
       <div class="section-head reveal">
-        <span class="tag" data-es="Arquitectura Edge-First" data-en="Edge-First architecture">Arquitectura Edge-First</span>
+        <span class="tag" data-es="Arquitectura y cumplimiento" data-en="Architecture & compliance">Arquitectura y cumplimiento</span>
         <h2 class="section-title" data-es="Diseñada para <span class='accent'>la alta fricción</span>" data-en="Built for <span class='accent'>high friction</span>">Diseñada para <span class="accent">la alta fricción</span></h2>
         <p class="section-sub" data-es="Construir suponiendo conectividad ininterrumpida es un error estratégico. Llevamos el cómputo al borde para que tu operación nunca se detenga." data-en="Building on the assumption of uninterrupted connectivity is a strategic mistake. We push compute to the edge so your operation never stops.">Construir suponiendo conectividad ininterrumpida es un error estratégico. Llevamos el cómputo al borde para que tu operación nunca se detenga.</p>
       </div>
@@ -836,72 +991,90 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Compliance ────────────────────────────────── -->
-  <section class="block compliance" id="cumplimiento">
-    <div class="container">
-      <div class="section-head reveal">
+      <!-- Conserva el ancla #cumplimiento: enlaces compartidos del sitio anterior. -->
+      <div class="comp-block" id="cumplimiento">
+      <div class="comp-head reveal">
         <span class="tag coral" data-es="Cumplimiento por diseño" data-en="Compliance by design">Cumplimiento por diseño</span>
-        <h2 class="section-title" data-es="El marco legal, <span class='accent'>en el código</span>" data-en="The legal framework, <span class='accent'>in the code</span>">El marco legal, <span class="accent">en el código</span></h2>
-        <p class="section-sub" data-es="No somos solo una fábrica de código: orquestamos el cumplimiento. Las normativas venezolanas viven dentro de la arquitectura, no como un parche posterior." data-en="We're not just a code factory: we orchestrate compliance. Venezuelan regulations live inside the architecture, not as an afterthought.">No somos solo una fábrica de código: orquestamos el cumplimiento. Las normativas venezolanas viven dentro de la arquitectura, no como un parche posterior.</p>
+        <h3 data-es="El marco legal, <span class='accent'>en el código</span>" data-en="The legal framework, <span class='accent'>in the code</span>">El marco legal, <span class="accent">en el código</span></h3>
+        <p data-es="No somos solo una fábrica de código: orquestamos el cumplimiento. Las normativas venezolanas viven dentro de la arquitectura, no como un parche posterior." data-en="We're not just a code factory: we orchestrate compliance. Venezuelan regulations live inside the architecture, not as an afterthought.">No somos solo una fábrica de código: orquestamos el cumplimiento. Las normativas venezolanas viven dentro de la arquitectura, no como un parche posterior.</p>
       </div>
 
       <div class="grid-3 reveal">
         <div class="comp-card">
           <svg aria-hidden="true" class="comp-ic" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="kicker" data-es="Resolución 001-21" data-en="Resolution 001-21">Resolución 001-21</div>
-          <h3 data-es="SUDEBAN" data-en="SUDEBAN">SUDEBAN</h3>
+          <h4 data-es="SUDEBAN" data-en="SUDEBAN">SUDEBAN</h4>
           <p data-es="Auditoría inmutable por defecto: origen, destino, fecha, hora, IP y usuario en cada esquema. Modelos AML/CFT que perfilan transacciones en tiempo real." data-en="Immutable audit by default: source, destination, date, time, IP and user in every schema. AML/CFT models profiling transactions in real time.">Auditoría inmutable por defecto: origen, destino, fecha, hora, IP y usuario en cada esquema. Modelos AML/CFT que perfilan transacciones en tiempo real.</p>
         </div>
         <div class="comp-card">
           <svg aria-hidden="true" class="comp-ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h6M9 12h6M10 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <div class="kicker" data-es="Impuesto multimoneda" data-en="Multi-currency tax">Impuesto multimoneda</div>
-          <h3 data-es="IGTF inteligente" data-en="Smart IGTF">IGTF inteligente</h3>
+          <h4 data-es="IGTF inteligente" data-en="Smart IGTF">IGTF inteligente</h4>
           <p data-es="Motores de cálculo que segregan bases imponibles en pagos mixtos: 0% en bolívares, 3% solo sobre divisas. Reglas modificables ante cada cambio." data-en="Calc engines that segregate tax bases in mixed payments: 0% on bolívares, 3% only on foreign currency. Rules editable on every change.">Motores de cálculo que segregan bases imponibles en pagos mixtos: 0% en bolívares, 3% solo sobre divisas. Reglas modificables ante cada cambio.</p>
         </div>
         <div class="comp-card">
           <svg aria-hidden="true" class="comp-ic" viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <div class="kicker" data-es="NIC 29 · NIIF 13" data-en="IAS 29 · IFRS 13">NIC 29 · NIIF 13</div>
-          <h3 data-es="Contabilidad hiperinflacionaria" data-en="Hyperinflation accounting">Contabilidad hiperinflacionaria</h3>
+          <h4 data-es="Contabilidad hiperinflacionaria" data-en="Hyperinflation accounting">Contabilidad hiperinflacionaria</h4>
           <p data-es="Almacenamos valores históricos y generamos reportes ajustados por índices de precios. Estimación de pérdidas crediticias y riesgo cambiario con IA." data-en="We store historical values and generate price-index-adjusted reports. Expected credit loss and FX risk estimation with AI.">Almacenamos valores históricos y generamos reportes ajustados por índices de precios. Estimación de pérdidas crediticias y riesgo cambiario con IA.</p>
         </div>
       </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ── Values ────────────────────────────────────── -->
-  <section class="block values" id="valores">
+  <!-- ── Empresa ───────────────────────────────────── -->
+  <!-- Pendiente: equipo fundador y entidad legal (Higerotech Inc., Delaware)
+       se añaden cuando estén confirmados. No se publica antes. -->
+  <section class="block about" id="empresa">
     <div class="container">
       <div class="section-head reveal">
-        <span class="tag" data-es="Nuestros valores" data-en="Our values">Nuestros valores</span>
-        <h2 class="section-title" data-es="La cultura detrás de <span class='accent'>la ingeniería</span>" data-en="The culture behind <span class='accent'>the engineering</span>">La cultura detrás de <span class="accent">la ingeniería</span></h2>
+        <span class="tag sage" data-es="Quiénes somos" data-en="Who we are">Quiénes somos</span>
+        <h2 class="section-title" data-es="De Higuerote para <span class='accent'>el B2B venezolano</span>" data-en="From Higuerote to <span class='accent'>Venezuelan B2B</span>">De Higuerote para <span class="accent">el B2B venezolano</span></h2>
       </div>
+      <div class="about-inner reveal">
+        <div class="about-text">
+          <p data-es="<strong>No somos una fábrica de software: somos un socio de resiliencia.</strong> Acompañamos a cada empresa desde su primera tienda en línea hasta pasarelas de pago de alta disponibilidad y sistemas distribuidos." data-en="<strong>We are not a software factory: we are a resilience partner.</strong> We walk with each company from its first online store to high-availability payment gateways and distributed systems."><strong>No somos una fábrica de software: somos un socio de resiliencia.</strong> Acompañamos a cada empresa desde su primera tienda en línea hasta pasarelas de pago de alta disponibilidad y sistemas distribuidos.</p>
+          <p data-es="Nuestra misión es que la tecnología deje de ser una barrera y se convierta en un motor seguro de resultados medibles, con relaciones de confianza a largo plazo." data-en="Our mission is for technology to stop being a barrier and become a safe engine of measurable results, through long-term relationships of trust.">Nuestra misión es que la tecnología deje de ser una barrera y se convierta en un motor seguro de resultados medibles, con relaciones de confianza a largo plazo.</p>
+        </div>
+        <div class="about-card">
+          <div class="duo">
+            <span class="pill tierra" data-es="Higero · Tierra" data-en="Higero · Earth">Higero · Tierra</span>
+            <p data-es="Higuerote, en Miranda: arraigo local y conocimiento de primera mano de los cortes, la conectividad y la complejidad fiscal del país." data-en="Higuerote, in Miranda state: local roots and first-hand knowledge of the country's outages, connectivity and tax complexity.">Higuerote, en Miranda: arraigo local y conocimiento de primera mano de los cortes, la conectividad y la complejidad fiscal del país.</p>
+          </div>
+          <div class="duo">
+            <span class="pill cielo" data-es="tech · Cielo" data-en="tech · Sky">tech · Cielo</span>
+            <p data-es="Innovación de frontera e ingeniería con estándares globales, puesta al servicio de las empresas venezolanas." data-en="Frontier innovation and engineering to global standards, at the service of Venezuelan companies.">Innovación de frontera e ingeniería con estándares globales, puesta al servicio de las empresas venezolanas.</p>
+          </div>
+        </div>
+      </div>
+      <h3 class="values-title reveal" data-es="Nuestros valores" data-en="Our values">Nuestros valores</h3>
       <div class="val-grid reveal">
         <div class="val-card">
           <svg aria-hidden="true" class="val-ic" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
-          <h3 data-es="Transparencia y confianza" data-en="Transparency & trust">Transparencia y confianza</h3>
+          <h4 data-es="Transparencia y confianza" data-en="Transparency & trust">Transparencia y confianza</h4>
           <p data-es="Claridad sobre cómo decide la IA y cómo se protegen los datos." data-en="Clarity on how AI decides and how data is protected.">Claridad sobre cómo decide la IA y cómo se protegen los datos.</p>
         </div>
         <div class="val-card">
           <svg aria-hidden="true" class="val-ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <h3 data-es="Empatía aplicada" data-en="Applied empathy">Empatía aplicada</h3>
+          <h4 data-es="Empatía aplicada" data-en="Applied empathy">Empatía aplicada</h4>
           <p data-es="Comprendemos el estrés operativo real de las empresas venezolanas." data-en="We understand the real operational stress of Venezuelan firms.">Comprendemos el estrés operativo real de las empresas venezolanas.</p>
         </div>
         <div class="val-card">
           <svg aria-hidden="true" class="val-ic" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <h3 data-es="Resiliencia operativa" data-en="Operational resilience">Resiliencia operativa</h3>
+          <h4 data-es="Resiliencia operativa" data-en="Operational resilience">Resiliencia operativa</h4>
           <p data-es="Soluciones distribuidas diseñadas para no detenerse jamás." data-en="Distributed solutions designed to never stop.">Soluciones distribuidas diseñadas para no detenerse jamás.</p>
         </div>
         <div class="val-card">
           <svg aria-hidden="true" class="val-ic" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
-          <h3 data-es="Adaptabilidad continua" data-en="Continuous adaptability">Adaptabilidad continua</h3>
+          <h4 data-es="Adaptabilidad continua" data-en="Continuous adaptability">Adaptabilidad continua</h4>
           <p data-es="Agilidad para reaccionar a cambios regulatorios, fiscales y tecnológicos." data-en="Agility to react to regulatory, tax and tech changes.">Agilidad para reaccionar a cambios regulatorios, fiscales y tecnológicos.</p>
         </div>
         <div class="val-card">
           <svg aria-hidden="true" class="val-ic" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <h3 data-es="Innovación con propósito" data-en="Innovation with purpose">Innovación con propósito</h3>
+          <h4 data-es="Innovación con propósito" data-en="Innovation with purpose">Innovación con propósito</h4>
           <p data-es="La tecnología existe para generar resultados medibles, no por moda." data-en="Technology exists to drive measurable results, not for hype.">La tecnología existe para generar resultados medibles, no por moda.</p>
         </div>
       </div>
@@ -909,15 +1082,15 @@
   </section>
 
   <!-- ── CTA Band ──────────────────────────────────── -->
-  <section class="cta-band" id="contacto">
+  <section class="cta-band on-dark" id="contacto">
     <div class="container cta-inner reveal">
       <span class="tag" data-es="Empecemos" data-en="Let's begin">Empecemos</span>
       <h2 class="cta-title" data-es="Convirtamos los retos de Venezuela en tu <span class='accent'>ventaja competitiva</span>" data-en="Let's turn Venezuela's challenges into your <span class='accent'>competitive edge</span>">Convirtamos los retos de Venezuela en tu <span class="accent">ventaja competitiva</span></h2>
       <p class="cta-sub" data-es="Agenda una sesión gratuita de diagnóstico. En horas, no semanas, tendrás un mapa claro de cómo la tecnología resiliente puede impulsar tus resultados." data-en="Book a free diagnostic session. In hours, not weeks, you'll have a clear map of how resilient technology can boost your results.">Agenda una sesión gratuita de diagnóstico. En horas, no semanas, tendrás un mapa claro de cómo la tecnología resiliente puede impulsar tus resultados.</p>
       <div class="cta-actions">
-        <a href="mailto:contacto@higerotech.com" class="btn-primary">
+        <a href="mailto:contacto@higerotech.com?subject=Diagn%C3%B3stico" class="btn-primary">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5l7 4.5 7-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <span data-es="Escribirnos ahora" data-en="Email us now">Escribirnos ahora</span>
+          <span data-es="Agenda un diagnóstico" data-en="Book a diagnosis">Agenda un diagnóstico</span>
         </a>
         <!-- El href lo compone CONTACT.whatsapp al final del documento. Mientras
              el número no esté configurado el botón permanece oculto: antes era
@@ -930,7 +1103,7 @@
   </main>
 
   <!-- ── Footer ────────────────────────────────────── -->
-  <footer>
+  <footer class="on-dark">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
@@ -943,18 +1116,19 @@
           <a href="#servicios" data-es="Pasarelas de pago" data-en="Payment gateways">Pasarelas de pago</a>
           <a href="#servicios" data-es="Sistemas distribuidos" data-en="Distributed systems">Sistemas distribuidos</a>
           <a href="#servicios" data-es="Automatización IA" data-en="AI automation">Automatización IA</a>
+          <a href="#erpi" data-es="ERPi" data-en="ERPi">ERPi</a>
         </div>
         <div class="footer-col">
           <h2 data-es="Empresa" data-en="Company">Empresa</h2>
           <a href="#metodologia" data-es="Metodología AI-DLC" data-en="AI-DLC methodology">Metodología AI-DLC</a>
           <a href="#arquitectura" data-es="Arquitectura Edge-First" data-en="Edge-First architecture">Arquitectura Edge-First</a>
           <a href="#cumplimiento" data-es="Cumplimiento" data-en="Compliance">Cumplimiento</a>
-          <a href="#valores" data-es="Valores" data-en="Values">Valores</a>
+          <a href="#empresa" data-es="Quiénes somos" data-en="Who we are">Quiénes somos</a>
         </div>
         <div class="footer-col">
           <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
           <a href="mailto:contacto@higerotech.com">contacto@higerotech.com</a>
-          <a href="#contacto" data-es="Agendar diagnóstico" data-en="Book a diagnosis">Agendar diagnóstico</a>
+          <a href="#contacto" data-es="Agenda un diagnóstico" data-en="Book a diagnosis">Agenda un diagnóstico</a>
         </div>
       </div>
       <div class="footer-bottom">

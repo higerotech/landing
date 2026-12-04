@@ -40,14 +40,14 @@ test.describe('E1 · menú móvil', () => {
     await expect(page.locator('#nav-links')).toBeHidden()
   })
 
-  test('E1.4 · las cuatro secciones son alcanzables desde el móvil', async ({ page }) => {
+  test('E1.4 · las secciones del menú son alcanzables desde el móvil', async ({ page }) => {
     /* El bug original: `.nav-links` se ocultaba en ≤980px sin reemplazo y las
        cuatro secciones quedaban inalcanzables. Se comprueba navegando a cada
        una, no solo que el enlace exista. */
     await page.setViewportSize(MOVIL)
     await page.goto('/')
 
-    for (const destino of ['servicios', 'metodologia', 'arquitectura', 'cumplimiento']) {
+    for (const destino of ['servicios', 'erpi', 'metodologia', 'arquitectura', 'empresa']) {
       await page.locator('#nav-toggle').click()
       await page.locator(`#nav-links a[href="#${destino}"]`).click()
 
@@ -113,7 +113,7 @@ test.describe('E1 · logotipo adaptable de la barra', () => {
     await page.setViewportSize(ESTRECHO)
     await page.goto('/')
 
-    expect(await fuenteDelLogo(page)).toMatch(/isotipo\.svg$/)
+    expect(await fuenteDelLogo(page)).toMatch(/isotipo_adaptable\.svg$/)
   })
 
   test('E1.9 · a 561px vuelve el logotipo completo', async ({ page }) => {
@@ -122,7 +122,8 @@ test.describe('E1 · logotipo adaptable de la barra', () => {
     await page.setViewportSize(ANCHO)
     await page.goto('/')
 
-    expect(await fuenteDelLogo(page)).toMatch(/logo_white_trans\.png$/)
+    /* Tema claro por defecto: el logotipo Antracita. En oscuro lo cubre E1.11. */
+    expect(await fuenteDelLogo(page)).toMatch(/logo_antracita_trans\.png$/)
   })
 
   test('E1.10 · el nombre accesible sobrevive al cambio de imagen', async ({ page }) => {
@@ -136,5 +137,15 @@ test.describe('E1 · logotipo adaptable de la barra', () => {
 
       await expect(page.getByRole('link', { name: 'Higerotech — inicio' })).toBeVisible()
     }
+  })
+
+  test('E1.11 · en modo oscuro la barra usa el logotipo blanco', async ({ page }) => {
+    /* El sitio es claro por defecto y pasa a oscuro con prefers-color-scheme.
+       Un logotipo Antracita sobre la barra oscura sería casi invisible. */
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.setViewportSize(ANCHO)
+    await page.goto('/')
+
+    expect(await fuenteDelLogo(page)).toMatch(/logo_white_trans\.png$/)
   })
 })
