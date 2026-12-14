@@ -99,6 +99,18 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
   en la unitaria, no en el navegador.
   **U12.5** — `nginx.conf` sigue teniendo su `location =` para el script, y el Worker sigue sin
   fijar `Cache-Control` para ninguno de los dos.
+- **Sección ERPi (`#erpi`)**: el producto propio entra en el landing con sus cuatro diferenciadores
+  (opera sin internet, IGTF determinista, agentes con frenos en tres capas, compliance venezolano),
+  sus tres perfiles de cliente y un CTA «Solicita un piloto» (`mailto:` con asunto). **Sin precios
+  públicos**: el brief lo deja como pregunta abierta.
+- **Sección Empresa (`#empresa`)**: absorbe la franja Tierra/Cielo y los valores, con la misión
+  resumida. El equipo fundador y la entidad Higerotech Inc. **no se publican** hasta estar
+  confirmados; queda un comentario en el HTML donde irán.
+- **`assets/isotipo_adaptable.svg`**: el isotipo cambia su trazo (Antracita o blanco) con el tema del
+  sistema. Sirve de favicon, de isotipo en la barra móvil y de adorno del hero.
+- **`assets/logo_antracita_trans.png`**: el logotipo horizontal recoloreado para fondos claros, a
+  partir de `logo_white_trans.png` (mismo trazado, «tech» sigue en Azul Cielo).
+- **E1.11**: en modo oscuro la barra sirve el logotipo blanco.
 - **Tres assets de marca se pueden incrustar desde otros orígenes**:
   `/assets/isotipo_charcoal.svg`, `/assets/og-card.png` y `/assets/logo_white_trans.png`. Salen
   con `Cross-Origin-Resource-Policy: cross-origin`; **el resto del sitio sigue en `same-origin`**.
@@ -165,6 +177,20 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
   raro, que es peor de diagnosticar. Con el JS dentro del HTML el problema no existía: viajaban
   en la misma respuesta. En el camino del Worker la política se comparte sin hacer nada, porque
   `cloudflare/_headers` no fija `Cache-Control` para ninguno de los dos.
+- **Tema claro por defecto, oscuro automático.** Decidido el 2026-12-04: el sitio sigue el manual de
+  marca (regla 60/30/10) y pasa a oscuro solo con `prefers-color-scheme: dark`. Los colores se
+  reorganizan en tokens semánticos (`--bg`, `--heading`, `--teal-ink`…). **Para texto sobre claro se
+  usan variantes oscurecidas** de la paleta: el Azul Cielo `#8AD6CC` da 1,67:1 sobre blanco y no
+  llega ni al 3:1 de texto grande. Todos los pares están medidos en el bloque de tokens; axe queda
+  sin violaciones en claro y oscuro, ES y EN, escritorio y móvil.
+- **Terracota solo para la acción principal**: «Agenda un diagnóstico» (hero, barra, CTA final) y
+  «Solicita un piloto». El botón secundario del hero pasa a «Conoce ERPi».
+- **Arquitectura y cumplimiento en una sola sección.** `#cumplimiento` se conserva como ancla de un
+  bloque interno para no romper enlaces ya compartidos.
+- **Menú**: Servicios · ERPi · Metodología · Arquitectura · Empresa. E1.4 y E4.3 siguen la lista
+  nueva; E1.8/E1.9 esperan los nuevos archivos de logo.
+- El CTA final y el pie quedan en Antracita en ambos temas: es el bloque estructural que cierra la
+  página.
 - **El sitio deja de ser «solo assets» en el borde** (enmienda a ADR-0006, que ya contemplaba
   este caso). Hay ahora un `worker/index.mjs` de quince líneas, y hace falta porque
   **`cloudflare/_headers` no puede expresar la excepción** — medido con `wrangler dev`, no
@@ -342,6 +368,20 @@ escribieron, y reescribirlos convertiría el registro en una foto del presente.
   expresar. La ceguera la cubren U11.8 y U12.2, que fallan antes de que ZAP corra.
   **El `<script type="application/ld+json">` no estorbaba**: es un bloque de datos, el parser no
   lo prepara como script y la CSP no lo evalúa. E5.1 lo confirma contra un navegador real.
+- **Actualizado el `package-lock.json` con `npm audit fix`** (sin cambios incompatibles). El gate
+  SCA estaba en rojo en todos los PR por avisos publicados después del último verde en `main`
+  (2026-10-04): **1 crítica y 8 altas**, todas en dependencias de desarrollo (`cross-spawn`,
+  `fast-uri`, `qs`, `undici`, `source-map-js`, `ws` 7 vía Lighthouse…). Quedan **4 moderadas**
+  (`minimatch`/`glob` que exige Stryker 9), por debajo del `--audit-level=high` del gate: su único
+  arreglo es bajar Stryker a 6.x, incompatible. Unitarias en verde y Stryker arranca (dry run).
+- **Dependabot deja de intentar actualizar `minimatch` y `glob`** (`.github/dependabot.yml`, el
+  primero del repositorio). Sus PRs de seguridad fallaban en cada ejecución con *conflicting
+  dependencies*: los dos llegan solo por Stryker, que fija `minimatch ~10.2.4`, y no hay versión
+  corregida dentro de ese rango. **Los avisos no se ocultan**: el gate SCA sigue ejecutando
+  `npm audit --audit-level=high` y se pone en rojo si cualquiera de los dos sube a alto. El
+  archivo lleva `open-pull-requests-limit: 0` para no activar de paso las actualizaciones de
+  versión programadas, que el repositorio no usaba. Hay que retirar las dos reglas cuando Stryker
+  acepte un `minimatch` corregido.
 - **Forzada una versión parcheada de `qs`** (GHSA-q8mj-m7cp-5q26, DoS moderado). Dependabot lo
   avisó y `npm audit fix` **no pudo arreglarlo**: `typed-rest-client` —que llega por
   `@stryker-mutator/core`— declara `qs` con una **versión exacta**, `6.15.1`, así que npm no
