@@ -152,6 +152,14 @@ escribieron, y reescribirlos convertiría el registro en una foto del presente.
   `fast-uri`, `qs`, `undici`, `source-map-js`, `ws` 7 vía Lighthouse…). Quedan **4 moderadas**
   (`minimatch`/`glob` que exige Stryker 9), por debajo del `--audit-level=high` del gate: su único
   arreglo es bajar Stryker a 6.x, incompatible. Unitarias en verde y Stryker arranca (dry run).
+- **Dependabot deja de intentar actualizar `minimatch` y `glob`** (`.github/dependabot.yml`, el
+  primero del repositorio). Sus PRs de seguridad fallaban en cada ejecución con *conflicting
+  dependencies*: los dos llegan solo por Stryker, que fija `minimatch ~10.2.4`, y no hay versión
+  corregida dentro de ese rango. **Los avisos no se ocultan**: el gate SCA sigue ejecutando
+  `npm audit --audit-level=high` y se pone en rojo si cualquiera de los dos sube a alto. El
+  archivo lleva `open-pull-requests-limit: 0` para no activar de paso las actualizaciones de
+  versión programadas, que el repositorio no usaba. Hay que retirar las dos reglas cuando Stryker
+  acepte un `minimatch` corregido.
 - **Forzada una versión parcheada de `qs`** (GHSA-q8mj-m7cp-5q26, DoS moderado). Dependabot lo
   avisó y `npm audit fix` **no pudo arreglarlo**: `typed-rest-client` —que llega por
   `@stryker-mutator/core`— declara `qs` con una **versión exacta**, `6.15.1`, así que npm no

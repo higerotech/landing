@@ -1,0 +1,33 @@
+# Configuración de Dependabot.
+#
+# Las actualizaciones de SEGURIDAD se activan en los ajustes del repositorio,
+# no aquí. Este archivo existe solo para darles reglas de exclusión: Dependabot
+# aplica el `ignore` de este archivo también a las PRs de seguridad.
+#
+# `open-pull-requests-limit: 0` desactiva las actualizaciones de VERSIÓN
+# programadas, que este repositorio no usaba antes de crear el archivo, sin
+# afectar a las de seguridad: esas tienen su propio límite.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    ignore:
+      # minimatch y glob llegan solo a través de Stryker (pruebas de mutación,
+      # devDependency). @stryker-mutator/core 9.6.1 fija minimatch ~10.2.4, y
+      # los avisos publicados no tienen versión corregida dentro de ese rango:
+      # Dependabot lo intenta en cada ejecución, falla ("conflicting
+      # dependencies") y deja el job en rojo. El único arreglo que ofrece
+      # `npm audit fix --force` es bajar Stryker a 6.x, incompatible.
+      #
+      # Los avisos siguen VISIBLES: el gate SCA ejecuta
+      # `npm audit --audit-level=high`, así que si cualquiera de los dos sube a
+      # alto o crítico, el CI se pone en rojo igual. Hoy son moderados.
+      #
+      # Retirar estas dos entradas cuando Stryker publique una versión que
+      # acepte un minimatch corregido (comprobar con `npm audit`).
+      - dependency-name: "minimatch"
+      - dependency-name: "glob"
