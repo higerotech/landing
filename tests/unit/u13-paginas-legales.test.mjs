@@ -331,3 +331,34 @@ describe('U13 · los tres huecos que destapó el mutation testing', () => {
     assert.equal(win.localStorage.getItem('lang'), 'es')
   })
 })
+
+describe('U13 · el tema de la marca, igual que en la landing', () => {
+  /* El 2026-12-04 la landing pasó a tema claro con oscuro automático (#47), y
+     las páginas legales siguieron sirviendo el logotipo BLANCO sin alternativa:
+     sobre el fondo claro de `legal.css` habría sido invisible. U2.8 vigila los
+     tokens de color; nada vigilaba el marcado que depende del tema. Esto lo
+     compara con el de la landing, que es la referencia, en vez de fijar aquí los
+     nombres de archivo: el día que cambie el logotipo, cambia en un sitio. */
+  const temaDe = doc => ({
+    logo: [...doc.querySelectorAll('.nav-logo picture source')]
+      .map(s => `${s.getAttribute('media')} → ${s.getAttribute('srcset')}`)
+      .concat(`img → ${doc.querySelector('.nav-logo picture img')?.getAttribute('src')}`),
+    icono: doc.querySelector('link[rel="icon"]')?.getAttribute('href'),
+    themeColor: [...doc.querySelectorAll('meta[name="theme-color"]')]
+      .map(m => `${m.getAttribute('media')} → ${m.getAttribute('content')}`)
+  })
+
+  const deLanding = temaDe(crudo('index.html'))
+
+  test('U13.14 · la landing de referencia trae logotipo por tema y dos theme-color', () => {
+    // Si esto falla, la comparación de abajo compararía contra nada.
+    assert.ok(deLanding.logo.some(l => l.includes('prefers-color-scheme: dark')), 'la landing no tiene logotipo para modo oscuro')
+    assert.equal(deLanding.themeColor.length, 2)
+  })
+
+  for (const { archivo } of PAGINAS) {
+    test(`U13.15 · ${archivo} sirve el mismo logotipo, icono y theme-color que la landing`, () => {
+      assert.deepEqual(temaDe(crudo(archivo)), deLanding, `${archivo}: el marcado que depende del tema se separó del de la landing`)
+    })
+  }
+})

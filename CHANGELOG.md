@@ -191,6 +191,18 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
   nueva; E1.8/E1.9 esperan los nuevos archivos de logo.
 - El CTA final y el pie quedan en Antracita en ambos temas: es el bloque estructural que cierra la
   página.
+- **Las páginas legales siguen el tema de la landing.** Al traer `main` a esta rama, U2.8 cayó:
+  `assets/legal.css` conservaba los tokens del tema oscuro anterior. La hoja adopta ahora los
+  tokens semánticos de `index.html` (claro por defecto, oscuro con `prefers-color-scheme`) y el pie
+  queda en Antracita en ambos temas, como el de la landing. En las ocho páginas, la barra sirve el
+  logotipo Antracita, o el blanco en modo oscuro, con el mismo `<picture>` que la landing; el
+  favicon pasa a `isotipo_adaptable.svg` y hay un `theme-color` por tema. **U13.14 y U13.15** (nuevas)
+  comparan ese marcado con el de la landing: U2.8 vigilaba los colores, pero nada vigilaba el
+  logotipo, y el blanco habría quedado invisible sobre fondo claro. Medido con axe en claro y
+  oscuro, escritorio y móvil: **ninguna violación de contraste**. Siguen dos reglas que ya fallaban
+  antes del cambio, con los mismos nodos: `link-in-text-block` (enlaces dentro de párrafos
+  distinguidos solo por color) y `scrollable-region-focusable` (las tablas con desplazamiento en
+  móvil).
 - **El sitio deja de ser «solo assets» en el borde** (enmienda a ADR-0006, que ya contemplaba
   este caso). Hay ahora un `worker/index.mjs` de quince líneas, y hace falta porque
   **`cloudflare/_headers` no puede expresar la excepción** — medido con `wrangler dev`, no

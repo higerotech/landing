@@ -26,29 +26,85 @@
    4. **Las fuentes vienen de `assets/fonts/fonts.css`**, no duplicadas aquí.  */
 
 /* ─── Tokens (copiados de index.html — los vigila U2.8) ─────────── */
+/* Tema CLARO por defecto y oscuro con prefers-color-scheme, igual que la
+   landing desde el 2026-12-04. Para TEXTO sobre claro se usan las variantes
+   "-ink": el Azul Cielo #8AD6CC da 1,67:1 sobre blanco. Los contrastes están
+   medidos en el bloque de tokens de index.html; aquí no se repiten. */
 :root {
-  --ink:      #15181B;
-  --dark:     #1E2226;
-  --dark-2:   #262B30;
-  --dark-3:   #2D3134;
-  --dark-4:   #353B41;
+  color-scheme: light dark;
   --teal:     #8AD6CC;
-  --teal-dim: #6FB9B0;
   --coral:    #F97171;
   --sage:     #9EBCB6;
-  --white:    #FFFFFF;
-  --text:     #E7ECEF;
-  --text-muted: #97A4AE;
-  --text-dim: #909EA9;
+  --antracita:#2D3134;
+
+  --bg:          #FFFFFF;
+  --surface:     #F6F8F8;
+  --card:        #FFFFFF;
+  --card-2:      #F6F8F8;
+  --heading:     #2D3134;
+  --text:        #2D3134;
+  --text-muted:  #535C63;
+  --text-dim:    #5E6870;
+  --teal-ink:    #1F7268;
+  --coral-ink:   #B4383A;
+  --sage-ink:    #47665F;
+  --on-teal:     #15181B;
+  --border:      rgba(45,49,52,0.10);
+  --border-2:    rgba(45,49,52,0.18);
+  --nav-bg:      rgba(255,255,255,0.86);
+  --nav-bg-solid:#FFFFFF;
+  --chip-bg:     rgba(45,49,52,0.04);
+  --shadow:      0 10px 36px rgba(45,49,52,0.10);
+
   --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --border:   rgba(255,255,255,0.08);
-  --border-2: rgba(255,255,255,0.14);
   --radius:   14px;
   --radius-lg: 22px;
   --radius-xl: 28px;
   --maxw: 1180px;
-  --shadow:   0 8px 40px rgba(0,0,0,0.35);
+}
+
+/* Tokens oscuros: la página entera en modo oscuro y, siempre, el pie, que es
+   Antracita en ambos temas como el de la landing (su `.on-dark`). Mismos
+   valores que index.html. */
+footer {
+  --bg:          #15181B;
+  --surface:     #1E2226;
+  --card:        #262B30;
+  --card-2:      #2D3134;
+  --heading:     #FFFFFF;
+  --text:        #E7ECEF;
+  --text-muted:  #97A4AE;
+  --text-dim:    #909EA9;
+  --teal-ink:    #8AD6CC;
+  --coral-ink:   #F97171;
+  --sage-ink:    #9EBCB6;
+  --border:      rgba(255,255,255,0.08);
+  --border-2:    rgba(255,255,255,0.14);
+  --chip-bg:     rgba(255,255,255,0.05);
+  --shadow:      0 8px 40px rgba(0,0,0,0.35);
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:          #15181B;
+    --surface:     #1E2226;
+    --card:        #262B30;
+    --card-2:      #2D3134;
+    --heading:     #FFFFFF;
+    --text:        #E7ECEF;
+    --text-muted:  #97A4AE;
+    --text-dim:    #909EA9;
+    --teal-ink:    #8AD6CC;
+    --coral-ink:   #F97171;
+    --sage-ink:    #9EBCB6;
+    --border:      rgba(255,255,255,0.08);
+    --border-2:    rgba(255,255,255,0.14);
+    --nav-bg:      rgba(21,24,27,0.82);
+    --nav-bg-solid:rgba(21,24,27,0.98);
+    --chip-bg:     rgba(255,255,255,0.05);
+    --shadow:      0 8px 40px rgba(0,0,0,0.35);
+  }
 }
 
 /* Medida de lectura propia de estas páginas: un texto legal a 1180px es
@@ -63,7 +119,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font-sans);
-  background: var(--ink);
+  background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -71,18 +127,18 @@ body {
   line-height: 1.75;
 }
 
-a { color: var(--teal); text-decoration: none; }
+a { color: var(--teal-ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { display: block; max-width: 100%; }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; }
-::selection { background: var(--teal); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; color: var(--heading); }
+::selection { background: var(--teal); color: #15181B; }
+:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; border-radius: 4px; }
 
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 200;
-  background: var(--teal); color: var(--ink);
+  background: var(--antracita); color: #FFFFFF;
   padding: 12px 20px; border-radius: 0 0 8px 0;
   font-family: var(--font-sans); font-size: 15px; font-weight: 700;
 }
@@ -91,7 +147,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; }
 /* ─── Barra de navegación ───────────────────────────────────────── */
 header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(21,24,27,0.88);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -108,7 +164,7 @@ header {
   color: var(--text-muted); font-size: 14.5px; font-weight: 500;
 }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
-.nav-links a[aria-current="page"] { color: var(--teal); }
+.nav-links a[aria-current="page"] { color: var(--teal-ink); }
 
 .nav-right { display: flex; align-items: center; gap: 12px; }
 
@@ -123,7 +179,8 @@ header {
   padding: 7px 13px;
 }
 .lang-btn:hover { color: var(--text); }
-.lang-btn.active { background: var(--teal); color: var(--ink); }
+.lang-btn.active { background: var(--antracita); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { .lang-btn.active { background: var(--teal); color: var(--on-teal); } }
 
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
@@ -131,7 +188,7 @@ header {
   background: transparent; border: 1px solid var(--border-2);
   border-radius: 10px; color: var(--text); cursor: pointer;
 }
-.nav-toggle:hover { border-color: var(--teal); color: var(--teal); }
+.nav-toggle:hover { border-color: var(--teal-ink); color: var(--teal-ink); }
 .nav-toggle .ic-close { display: none; }
 .nav-toggle[aria-expanded="true"] .ic-open { display: none; }
 .nav-toggle[aria-expanded="true"] .ic-close { display: block; }
@@ -141,7 +198,7 @@ header {
   .nav-links {
     position: absolute; top: 68px; left: 0; right: 0;
     display: none; flex-direction: column; align-items: flex-start; gap: 0;
-    background: var(--dark); border-bottom: 1px solid var(--border);
+    background: var(--nav-bg-solid); border-bottom: 1px solid var(--border);
     padding: 8px 24px 16px;
   }
   .nav-links.open { display: flex; }
@@ -159,26 +216,26 @@ header {
 
 .tag {
   display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(138,214,204,0.10);
-  border: 1px solid rgba(138,214,204,0.28);
-  color: var(--teal);
+  background: rgba(138,214,204,0.16);
+  border: 1px solid rgba(138,214,204,0.45);
+  color: var(--teal-ink);
   font-size: 12.5px; font-weight: 600;
   letter-spacing: 0.08em; text-transform: uppercase;
   padding: 7px 15px; border-radius: 100px;
 }
 .tag::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--teal); box-shadow: 0 0 10px var(--teal);
+  background: var(--teal-ink);
 }
-.tag.coral { color: var(--coral); border-color: rgba(249,113,113,0.30); background: rgba(249,113,113,0.10); }
-.tag.coral::before { background: var(--coral); box-shadow: 0 0 10px var(--coral); }
+.tag.coral { color: var(--coral-ink); border-color: rgba(249,113,113,0.40); background: rgba(249,113,113,0.10); }
+.tag.coral::before { background: var(--coral); }
 
 .doc-title {
   font-size: clamp(30px, 5vw, 44px);
   margin: 18px 0 12px;
   letter-spacing: -0.02em;
 }
-.doc-title .accent { color: var(--teal); }
+.doc-title .accent { color: var(--teal-ink); }
 
 .doc-meta {
   display: flex; flex-wrap: wrap; gap: 8px 22px;
@@ -208,16 +265,16 @@ header {
 
 .doc ul, .doc ol { margin: 0 0 18px; padding-left: 26px; }
 .doc li { margin-bottom: 9px; }
-.doc li::marker { color: var(--teal-dim); }
+.doc li::marker { color: var(--teal-ink); }
 
-.doc strong { color: var(--white); font-weight: 600; }
+.doc strong { color: var(--heading); font-weight: 600; }
 
 .doc hr { border: 0; border-top: 1px solid var(--border); margin: 44px 0; }
 
 .doc code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
-  background: var(--dark-2);
+  background: var(--card-2);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 1px 6px;
@@ -225,16 +282,16 @@ header {
 
 /* Bloque de aviso: lo que el lector no debería saltarse. */
 .nota {
-  background: var(--dark-2);
+  background: var(--card-2);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--teal);
+  border-left: 3px solid var(--teal-ink);
   border-radius: 0 var(--radius) var(--radius) 0;
   padding: 18px 22px;
   margin: 0 0 26px;
   color: var(--text-muted);
   font-size: 15.5px;
 }
-.nota.aviso { border-left-color: var(--coral); }
+.nota.aviso { border-left-color: var(--coral-ink); }
 .nota p:last-child { margin-bottom: 0; }
 .nota strong { color: var(--text); }
 
@@ -254,14 +311,14 @@ header {
   color: var(--text);
   font-size: 13.5px; font-weight: 600;
   letter-spacing: 0.02em; text-transform: uppercase;
-  background: var(--dark-2);
+  background: var(--card-2);
   white-space: nowrap;
 }
-.doc tbody tr:hover { background: rgba(255,255,255,0.02); }
+.doc tbody tr:hover { background: var(--chip-bg); }
 
 /* Índice del documento. */
 .indice {
-  background: var(--dark-2);
+  background: var(--card-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 24px;
@@ -274,7 +331,7 @@ header {
 .indice ol { margin: 0; padding-left: 22px; }
 .indice li { margin-bottom: 6px; }
 .indice a { color: var(--text-muted); }
-.indice a:hover { color: var(--teal); }
+.indice a:hover { color: var(--teal-ink); }
 
 /* Pie del documento: versión, histórico, documentos hermanos. */
 .doc-pie {
@@ -290,7 +347,7 @@ header {
 /* ─── Pie del sitio ─────────────────────────────────────────────── */
 footer {
   border-top: 1px solid var(--border);
-  background: var(--dark);
+  background: var(--bg);
   padding: 40px 0 28px;
 }
 
@@ -304,7 +361,7 @@ footer .footer-nav {
   font-size: 14.5px;
 }
 footer .footer-nav a { color: var(--text-muted); }
-footer .footer-nav a:hover { color: var(--teal); text-decoration: none; }
+footer .footer-nav a:hover { color: var(--teal-ink); text-decoration: none; }
 
 footer .copy { color: var(--text-dim); font-size: 14px; }
 
